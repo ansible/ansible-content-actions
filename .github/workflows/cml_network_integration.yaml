@@ -27,6 +27,14 @@ on:
         required: false
         type: string
         default: "ansible_http_port"
+      continue_on_error:
+        description: >-
+          Run all the test targets even when one of them fails (ansible-test --continue-on-error).
+          The job still fails when a target fails. By default ansible-test stops at the first failed target and the
+          targets after it are not run.
+        required: false
+        type: boolean
+        default: false
     secrets:
       ANSIBLE_TEST_PASSWORD:
         required: false
@@ -168,7 +176,13 @@ jobs:
       #     cat "${{ steps.render_inventory.outputs.inventory_path }}"
 
       - name: Run ansible-test network-integration
-        run: ansible-test network-integration --inventory "${{ steps.render_inventory.outputs.inventory_path }}" -vvvv
+        run: |
+          extra_args=()
+          if [ "${CONTINUE_ON_ERROR}" = "true" ]; then
+            extra_args+=(--continue-on-error)
+          fi
+          ansible-test network-integration --inventory "${{ steps.render_inventory.outputs.inventory_path }}" -vvvv "${extra_args[@]}"
         working-directory: ${{ steps.identify.outputs.collection_path }}
         env:
           LAB_NODES: ${{ inputs.lab_nodes }}
+          CONTINUE_ON_ERROR: ${{ inputs.continue_on_error }}

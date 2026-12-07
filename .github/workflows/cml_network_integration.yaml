@@ -27,6 +27,13 @@ on:
         required: false
         type: string
         default: "ansible_http_port"
+      retry_on_error:
+        description: >-
+          Run a failed test target a second time before the job fails (ansible-test --retry-on-error). This lets the job
+          survive a one-off error of the lab device, for example a connection that is refused or that times out.
+        required: false
+        type: boolean
+        default: false
     secrets:
       ANSIBLE_TEST_PASSWORD:
         required: false
@@ -168,7 +175,13 @@ jobs:
       #     cat "${{ steps.render_inventory.outputs.inventory_path }}"
 
       - name: Run ansible-test network-integration
-        run: ansible-test network-integration --inventory "${{ steps.render_inventory.outputs.inventory_path }}" -vvvv
+        run: |
+          extra_args=()
+          if [ "${RETRY_ON_ERROR}" = "true" ]; then
+            extra_args+=(--retry-on-error)
+          fi
+          ansible-test network-integration --inventory "${{ steps.render_inventory.outputs.inventory_path }}" -vvvv "${extra_args[@]}"
         working-directory: ${{ steps.identify.outputs.collection_path }}
         env:
           LAB_NODES: ${{ inputs.lab_nodes }}
+          RETRY_ON_ERROR: ${{ inputs.retry_on_error }}

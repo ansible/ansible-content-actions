@@ -14,4 +14,4 @@ jobs:
           ref: "${{ github.event.pull_request.head.sha }}"
           fetch-depth: "0"
       - name: Validate changelog
-        uses: ansible/ansible-content-actions/.github/actions/ansible_validate_changelog@200ecc2700e264c0fd90c78f73de9a9900211dbd # main
+        uses: ansible/ansible-content-actions/.github/actions/ansible_validate_changelog@3caae3f93bb6f29521caf40af595f2f98678a3e7 # main

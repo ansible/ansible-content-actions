@@ -44,7 +44,7 @@ jobs:
         env:
           BOT_PAT: "${{ secrets.BOT_PAT }}"
         if: env.BOT_PAT != null
-        uses: actions/add-to-project@f2c1f1fa649a891be84948ea89b5dfba1526ef05 # main
+        uses: actions/add-to-project@48d40730c67138c27ba05c62c0417eceec7ef727 # main
         with:
           project-url: "https://github.com/orgs/ansible/projects/86"
           github-token: "${{ secrets.BOT_PAT }}"

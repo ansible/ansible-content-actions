@@ -120,7 +120,7 @@ jobs:
 
       - name: Login to registry.redhat.io
         if: steps.redhat_registry.outputs.enabled == 'true'
-        uses: redhat-actions/podman-login@50c2d9a331bb67c8fdab99b86455fad05e2e3252 # v2
+        uses: redhat-actions/podman-login@7719287bc958425c28c9137c5c95a2c13dae854b # v2
         with:
           registry: registry.redhat.io
           username: ${{ secrets.registry_redhat_username }}
@@ -204,7 +204,7 @@ jobs:
           path: ${{ inputs.working_directory }}/commands-${{ env.EE }}.txt
 
       - name: Login to container registry
-        uses: redhat-actions/podman-login@50c2d9a331bb67c8fdab99b86455fad05e2e3252 # v2
+        uses: redhat-actions/podman-login@7719287bc958425c28c9137c5c95a2c13dae854b # v2
         with:
           registry: ${{ env.IMAGE_REGISTRY }}
           username: ${{ secrets.registry_username }}
@@ -212,7 +212,7 @@ jobs:
 
       - name: Push to container registry
         id: push_to_registry
-        uses: redhat-actions/push-to-registry@94ade333c38ecc0e60e94785125d9a52ca423b37 # v3
+        uses: redhat-actions/push-to-registry@8574edeb4472e7345a0730cd12948183718000d3 # v3
         with:
           image: ${{ env.EE }}
           tags: ${{ env.IMAGE_TAG }}

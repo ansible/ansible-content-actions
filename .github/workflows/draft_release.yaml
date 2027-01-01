@@ -32,7 +32,7 @@ jobs:
           --disable-pip-version-check
       - name: Run release drafter
         id: release_drafter
-        uses: release-drafter/release-drafter@d1a19e60e81a7e650d00a7de9277f87e439117ea # v7
+        uses: release-drafter/release-drafter@219950ee989b0cc9e6515de35a006bb6686309b7 # v8
         env:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
       - name: Remove the v prefix from the release drafter version
@@ -43,7 +43,7 @@ jobs:
         run: 'antsibull-changelog release -v --version "${{ env.VERSION }}"'
       - name: Get previous tag
         id: previoustag
-        uses: WyriHaximus/github-action-get-previous-tag@83f26fea93bc7efcbca2eb5591f5eaaf66b8f206 # master
+        uses: WyriHaximus/github-action-get-previous-tag@07f61395d55b03e973a3efc7478607204fafd243 # master
         env:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
       - name: Generate changelog.yaml

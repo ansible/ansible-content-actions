@@ -104,7 +104,7 @@ jobs:
         run: ${{ inputs.test_command }}
 
       - name: SonarCloud Scan
-        uses: SonarSource/sonarqube-scan-action@1009b05c32072ad95b6242fa54530fbff21bfc91 # master
+        uses: SonarSource/sonarqube-scan-action@864a648910483f0f84293e64e24d9d1e915a53ea # master
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
